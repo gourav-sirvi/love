@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Magical Memory Card ❤️</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Confetti & Heart Particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Hidden audio element for user's music -->
+    <audio id="bg-music" src="assets/audio/last_letter.mp3" loop></audio>
+
+
+
+    <!-- Floating Emojis Container -->
+    <div class="floating-emojis-container" id="emojis-container"></div>
+
+    <!-- Main Container -->
+    <main class="card-container">
+        <!-- The Card Outer Wrapper -->
+        <div class="memory-card" id="memory-card">
+            
+            <!-- FRONT OF THE CARD -->
+            <div class="card-face card-front">
+                <div class="sparkles-container" id="sparkles-container"></div>
+                <div class="polaroid-frame">
+                    <div class="photo-wrapper">
+                        <!-- Default Front photo is photo1 -->
+                        <img src="assets/photos/photo1.jpg" alt="You" class="front-photo" id="front-photo-img">
+                        <div class="photo-overlay"></div>
+                        <!-- Polaroid Shaker/Developer Overlay -->
+                        <div class="polaroid-overlay" id="polaroid-overlay">
+                            <div class="overlay-text">
+                                <span class="shaker-icon">📸</span>
+                                <span class="overlay-instruction">Swipe or Shake to reveal us... ✨</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="polaroid-caption">
+                        <span class="caption-text">You make my heart smile... ✨</span>
+                    </div>
+                </div>
+                
+                <!-- Pulsing indicator -->
+                <div class="click-badge">
+                    <span class="badge-icon">❤️</span>
+                    <span class="badge-text">Click Me</span>
+                </div>
+            </div>
+
+            <!-- BACK OF THE CARD -->
+            <div class="card-face card-back">
+                <div class="back-header">
+                    <div class="back-title-bar">
+                        <h3>For My Favorite Human</h3>
+                        <button class="flip-back-btn" id="flip-back-btn" title="Flip Card to Front">
+                            <svg viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Glass Navigation Tabs -->
+                    <nav class="back-tabs">
+                        <button class="tab-btn active" data-tab="tab-story">📖 Story</button>
+                        <button class="tab-btn" data-tab="tab-gallery">🖼️ Gallery</button>
+                        <button class="tab-btn" data-tab="tab-playroom">🎮 Play</button>
+                        <button class="tab-btn" data-tab="tab-surprises">🎁 Gift</button>
+                    </nav>
+                </div>
+
+                <!-- Scrollable Content Body -->
+                <div class="back-content-wrapper">
+                    
+                    <!-- TAB 1: OUR STORY -->
+                    <section class="tab-content active" id="tab-story">
+                        <!-- Cassette Jukebox Widget -->
+                        <div class="glass-widget jukebox-widget">
+                            <h4>Our Soundtrack 📼</h4>
+                            <div class="jukebox-player">
+                                <div class="cassette" id="jukebox-cassette">
+                                    <div class="cassette-label">Our Soundtrack 📼</div>
+                                    <div class="cassette-reels">
+                                        <div class="reel reel-left" id="reel-l"></div>
+                                        <div class="reel reel-right" id="reel-r"></div>
+                                    </div>
+                                </div>
+                                <div class="jukebox-controls">
+                                    <button class="btn btn-secondary btn-sm btn-play" id="jukebox-play">▶️ Play</button>
+                                    <span class="jukebox-track-name">The Last Letter 🎵</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Counters Widget -->
+                        <div class="glass-widget counter-widget">
+                            <h4>Our Magical Journey ✨</h4>
+                            
+                            <!-- Counter 1: First Chat -->
+                            <div class="sub-counter-title">💬 Days Since First Chat (05/05/2026 07:42 PM)</div>
+                            <div class="counter-display">
+                                <div class="counter-box">
+                                    <span class="counter-number" id="chat-days">000</span>
+                                    <span class="counter-label">Days</span>
+                                </div>
+                                <div class="counter-box">
+                                    <span class="counter-number" id="chat-hours">00</span>
+                                    <span class="counter-label">Hrs</span>
+                                </div>
+                                <div class="counter-box">
+                                    <span class="counter-number" id="chat-mins">00</span>
+                                    <span class="counter-label">Mins</span>
+                                </div>
+                                <div class="counter-box">
+                                    <span class="counter-number" id="chat-secs">00</span>
+                                    <span class="counter-label">Secs</span>
+                                </div>
+                            </div>
+
+                            <!-- Counter 2: First Photo -->
+                            <div class="sub-counter-title">📸 Days Since First Photo (06/05/2026 12:30 PM)</div>
+                            <div class="counter-display">
+                                <div class="counter-box">
+                                    <span class="counter-number" id="photo-days">000</span>
+                                    <span class="counter-label">Days</span>
+                                </div>
+                                <div class="counter-box">
+                                    <span class="counter-number" id="photo-hours">00</span>
+                                    <span class="counter-label">Hrs</span>
+                                </div>
+                                <div class="counter-box">
+                                    <span class="counter-number" id="photo-mins">00</span>
+                                    <span class="counter-label">Mins</span>
+                                </div>
+                                <div class="counter-box">
+                                    <span class="counter-number" id="photo-secs">00</span>
+                                    <span class="counter-label">Secs</span>
+                                </div>
+                            </div>
+                            
+                            <p class="counter-footer">Adding up every single second, continuously... ❤️</p>
+                        </div>
+
+                        <!-- Distance & Location Widget -->
+                        <div class="glass-widget location-widget">
+                            <h4>Connected Across Space 📍</h4>
+                            <div class="location-display">
+                                <div class="location-pin-container">
+                                    <div class="location-pin-pulse"></div>
+                                    <div class="location-pin-icon">📍</div>
+                                </div>
+                                <div class="location-info">
+                                    <div class="location-distance">2779 km</div>
+                                    <div class="location-coords">26°21'29.4"N 92°41'09.7"E</div>
+                                    <div class="location-desc">Some distance from home</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Typing Love Letter -->
+                        <div class="glass-widget letter-widget">
+                            <h4>A Little Note... 💌</h4>
+                            <div class="typing-container">
+                                <p id="typing-text" class="handwritten-text"></p>
+                                <span class="cursor">|</span>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" id="restart-letter-btn">Read Again ✨</button>
+                        </div>
+
+                        <!-- Memory Timeline -->
+                        <div class="glass-widget timeline-widget">
+                            <h4>Our Sweet Timeline ⏳</h4>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-icon">💬</div>
+                                    <div class="timeline-content">
+                                        <h5>First Chat</h5>
+                                        <p>The moment sparks began to fly...</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon">📸</div>
+                                    <div class="timeline-content">
+                                        <h5>First Selfie</h5>
+                                        <p>Proof that we look incredible together!</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon">😂</div>
+                                    <div class="timeline-content">
+                                        <h5>First Laugh</h5>
+                                        <p>Stomach aches from giggling so much.</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-icon">🌟</div>
+                                    <div class="timeline-content">
+                                        <h5>Best Day Ever</h5>
+                                        <p>Every single day with you is my new favorite.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 2: GALLERY -->
+                    <section class="tab-content" id="tab-gallery">
+                        <div class="gallery-widget">
+                            <div class="carousel-container">
+                                <div class="carousel-slide" id="carousel-slide">
+                                    <!-- Dynamic items rendered by JS -->
+                                </div>
+                                
+                                <button class="carousel-btn prev-btn" id="gallery-prev" aria-label="Previous Image">❮</button>
+                                <button class="carousel-btn next-btn" id="gallery-next" aria-label="Next Image">❯</button>
+                            </div>
+                            
+                            <!-- Dots indicator -->
+                            <div class="carousel-dots" id="carousel-dots">
+                                <!-- Dynamic dots rendered by JS -->
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 3: PLAYROOM -->
+                    <section class="tab-content" id="tab-playroom">
+                        <!-- Scratch Card -->
+                        <div class="glass-widget scratch-widget">
+                            <h4>Scratch Card Surprise 💖</h4>
+                            <p class="widget-desc">Scratch below to reveal my secret message!</p>
+                            <div class="scratch-container">
+                                <div class="scratch-underlay">
+                                    <h3>❤️ I Love You ❤️</h3>
+                                </div>
+                                <canvas id="scratch-canvas" width="260" height="130"></target-canvas>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" id="reset-scratch-btn">Reset Scratch Card</button>
+                        </div>
+
+                        <!-- Love Quiz -->
+                        <div class="glass-widget quiz-widget">
+                            <h4>Cute Mini Quiz 🧠</h4>
+                            <div id="quiz-question-container">
+                                <p class="quiz-question">Who is the cutest and most wonderful person in the world? 🤔</p>
+                                <div class="quiz-options">
+                                    <button class="btn btn-choice" data-answer="wrong">Definitely Me</button>
+                                    <button class="btn btn-choice" data-answer="right">You ❤️</button>
+                                </div>
+                            </div>
+                            <div id="quiz-result" class="hidden-quiz-result">
+                                <p class="quiz-result-text"></p>
+                            </div>
+                        </div>
+
+                        <!-- Compliment Generator -->
+                        <div class="glass-widget compliment-widget">
+                            <h4>Compliment Generator ✨</h4>
+                            <div class="compliment-display-box">
+                                <p id="compliment-text">Click the button below for a fresh dose of love! 👇</p>
+                            </div>
+                            <button class="btn btn-primary" id="compliment-btn">Generate Compliment ✨</button>
+                        </div>
+
+                        <!-- Funny Messages -->
+                        <div class="glass-widget message-widget">
+                            <h4>Funny Love Warning ⚠️</h4>
+                            <div class="message-display-box">
+                                <p id="funny-text">"Warning: Looking at you causes happiness."</p>
+                            </div>
+                            <button class="btn btn-secondary" id="funny-btn">Next Funny Note 😂</button>
+                        </div>
+
+                        <!-- Funny Love Meter -->
+                        <div class="glass-widget meter-widget">
+                            <h4>Love Meter 📊</h4>
+                            <div class="meter-bar-container">
+                                <div class="meter-fill" id="meter-fill" style="width: 0%"></div>
+                                <span class="meter-percentage" id="meter-text">0%</span>
+                            </div>
+                            <p class="meter-subtitle" id="meter-subtitle">Analyzing love levels...</p>
+                        </div>
+                    </section>
+
+                    <!-- TAB 4: SURPRISES -->
+                    <section class="tab-content" id="tab-surprises">
+                        <!-- Surprise & Hug Actions -->
+                        <div class="action-grid">
+                            <div class="glass-widget action-box">
+                                <h4>Open Surprise 🎁</h4>
+                                <button class="btn btn-primary" id="surprise-btn">Open Surprise 🎁</button>
+                            </div>
+                            
+                            <div class="glass-widget action-box">
+                                <h4>Send Hug 🤗</h4>
+                                <button class="btn btn-secondary" id="hug-btn">🤗 Send Hug</button>
+                            </div>
+                        </div>
+
+                        <!-- Surprise display overlay modal-like widget -->
+                        <div class="surprise-container hidden" id="surprise-modal">
+                            <div class="surprise-content">
+                                <div class="surprise-close" id="close-surprise-btn">&times;</div>
+                                <div id="surprise-element">
+                                    <!-- Surprise gif, sticker or message goes here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Virtual Memory Star Jar -->
+                        <div class="glass-widget jar-widget">
+                            <h4>Your Jar of Paper Stars 🫙</h4>
+                            <p class="widget-desc">Click/tap the jar to pull out a sweet paper star note...</p>
+                            <div class="star-jar-wrapper">
+                                <div class="star-jar" id="star-jar">
+                                    <div class="jar-lid"></div>
+                                    <div class="jar-body">
+                                        <div class="jar-star s1">⭐</div>
+                                        <div class="jar-star s2">⭐</div>
+                                        <div class="jar-star s3">⭐</div>
+                                        <div class="jar-star s4">⭐</div>
+                                        <div class="jar-star s5">⭐</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Unfolded Star Note Popup -->
+                            <div class="star-note-popup hidden" id="star-note-popup">
+                                <div class="star-note-content">
+                                    <div class="star-note-close" id="close-star-note">&times;</div>
+                                    <div class="star-unfolded-icon">⭐</div>
+                                    <p id="star-note-text">"You are my favorite person."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hidden Secret Unlock Area -->
+                        <div class="glass-widget secret-widget">
+                            <h4>Secret Vault 🔒</h4>
+                            <p class="widget-desc" id="secret-hint-text">Psst! Tap this heart 5 times to unlock the vault...</p>
+                            <div class="secret-trigger-heart" id="secret-heart">❤️</div>
+                            
+                            <!-- Hidden certificate that appears once unlocked -->
+                            <div class="certificate-container hidden" id="certificate-box">
+                                <div class="certificate-card">
+                                    <div class="cert-gold-border">
+                                        <div class="cert-inner">
+                                            <div class="cert-seal">🏆</div>
+                                            <h2>AWARD CERTIFICATE</h2>
+                                            <p class="cert-award">Presented to</p>
+                                            <h3 class="cert-name">The Certified Cutie</h3>
+                                            <hr class="cert-divider">
+                                            <p class="cert-reason">For being the most adorable, heart-stealing, and wonderful human being in the entire universe.</p>
+                                            <p class="cert-validity">Valid: <strong>Forever & Always</strong></p>
+                                            <span class="cert-signature">Signed with Love ❤️</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" id="download-cert-btn">Print Award 📄</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pop up container for Rapid Clicks Shaking Warning -->
+    <div class="shake-warning" id="shake-warning">
+        <h3>😂 Hey!!</h3>
+        <p>Don't break my heart!</p>
+    </div>
+
+    <!-- Ending Overlay -->
+    <div class="ending-overlay hidden" id="ending-overlay">
+        <div class="ending-content">
+            <div class="ending-photo-frame">
+                <img src="assets/photos/couple.jpg" alt="Us" class="ending-photo">
+            </div>
+            <h2 class="ending-title" style="font-size: 1.6rem; line-height: 1.4; margin-bottom: 0;">One day this photo will be true. ❤️</h2>
+            <button class="btn btn-secondary btn-sm" id="reopen-btn" style="margin-top: 20px;">Open Card Again ✨</button>
+        </div>
+    </div>
+
+    <!-- Script file -->
+    <script src="app.js"></script>
+</body>
+</html>
